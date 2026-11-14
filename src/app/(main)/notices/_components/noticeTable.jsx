@@ -70,7 +70,10 @@ export function NoticeTable({
   };
 
   const handleConfirmDelete = () => {
-    if (noticeToDelete) { onDeleteNotice(noticeToDelete.slug); setNoticeToDelete(null); }
+    if (noticeToDelete) {
+      onDeleteNotice(noticeToDelete.slug || noticeToDelete.id);
+      setNoticeToDelete(null);
+    }
   };
 
   const renderActions = (notice) => (

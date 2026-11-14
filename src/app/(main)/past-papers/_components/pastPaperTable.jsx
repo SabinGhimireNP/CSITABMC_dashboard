@@ -88,7 +88,7 @@ export function PastPaperTable({
     if (paperToDelete) {
       setIsDeleting(true);
       try {
-        await onDeletePaper(paperToDelete.slug);
+        await onDeletePaper(paperToDelete.slug || paperToDelete.id);
         setPaperToDelete(null);
       } catch (err) {
         console.error("Failed to delete paper:", err);

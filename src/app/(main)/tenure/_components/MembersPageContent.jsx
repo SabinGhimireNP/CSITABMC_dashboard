@@ -157,7 +157,8 @@ export function MembersPageContent({ initialModalMode = null }) {
 
   const handleDeleteTenureConfirm = async () => {
     if (!tenureToDelete) return;
-    return toast.promise(deleteTenureMutation.mutateAsync(tenureToDelete.slug), {
+    const identifier = tenureToDelete.slug || tenureToDelete.id;
+    return toast.promise(deleteTenureMutation.mutateAsync(identifier), {
       id: "delete-tenure",
       loading: "Deleting tenure",
       success: () => {

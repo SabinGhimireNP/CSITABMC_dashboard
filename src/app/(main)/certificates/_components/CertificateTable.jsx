@@ -65,7 +65,7 @@ export function CertificateTable({
 
   const handleConfirmDelete = () => {
     if (certToDelete) {
-      onDeleteCertificate(certToDelete.id);
+      onDeleteCertificate(certToDelete.certificate_id || certToDelete.id);
       setCertToDelete(null);
     }
   };

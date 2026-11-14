@@ -181,9 +181,10 @@ export function EventsPageContent({ initialModalMode = null }) {
 
   const handleDeleteEvent = async (id) => {
     const event = eventsList.find((e) => e.id === id);
-    if (!event || !event.slug) return;
+    const identifier = event?.slug || id;
+    if (!identifier) return;
 
-    await toast.promise(deleteEventMutation.mutateAsync(event.slug), {
+    await toast.promise(deleteEventMutation.mutateAsync(identifier), {
       id: "delete-event",
       loading: "Deleting event...",
       success: () => {
