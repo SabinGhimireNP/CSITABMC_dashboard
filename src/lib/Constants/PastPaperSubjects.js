@@ -125,3 +125,51 @@ export const SUBJECTS_LIST = Object.entries(SUBJECT_CODE_MAP).map(([code, name])
   name,
   label: `${name} (${code})`,
 }));
+
+/**
+ * Mapping of Semester Numbers (1-8) to their official CSIT subject codes.
+ */
+export const SEMESTER_SUBJECTS_MAP = {
+  1: ["CSC114", "CSC115", "CSC116", "MTH117", "PHY118"],
+  2: ["CSC165", "CSC166", "CSC167", "MTH168", "STA169"],
+  3: ["CSC211", "CSC212", "CSC213", "CSC214", "STA215"],
+  4: ["CSC262", "CSC263", "CSC264", "CSC265", "CSC266"],
+  5: [
+    "CSC325", "CSC326", "CSC327", "CSC328", "CSC329",
+    "CSC330", "CSC331", "CSC332", "CSC333", "CSC334", "CSC335"
+  ],
+  6: [
+    "CSC375", "CSC376", "CSC377", "CSC378", "CSC379",
+    "CSC380", "CSC381", "CSC382", "CSC383", "CSC384", "CSC385"
+  ],
+  7: [
+    "CSC425", "CSC426", "MGT427", "CSC428", "CSC429",
+    "CSC430", "CSC431", "CSC432", "CSC433",
+    "CSC419", "CSC420", "CSC423", "CSC424", "MGT421", "MGT428"
+  ],
+  8: [
+    "CSC475", "CSC476", "CSC477", "CSC478", "CSC479",
+    "CSC480", "CSC481", "CSC482", "CSC483", "CSC484",
+    "CSC485", "CSC486", "CSC487", "MGT488"
+  ],
+};
+
+/**
+ * Returns formatted subjects list filtered by semester.
+ * 
+ * @param {number|string} semester - Semester number (1 to 8)
+ * @returns {Array<{ id: string, name: string, label: string }>}
+ */
+export const getSubjectsBySemester = (semester) => {
+  if (!semester) return [];
+  const semNum = Number(semester);
+  const codes = SEMESTER_SUBJECTS_MAP[semNum] || [];
+  return codes.map((code) => {
+    const name = SUBJECT_CODE_MAP[code] || code;
+    return {
+      id: code,
+      name,
+      label: `${name} (${code})`,
+    };
+  });
+};

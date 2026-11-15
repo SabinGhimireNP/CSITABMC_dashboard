@@ -8,9 +8,17 @@ import {
   SUBJECT_CODE_MAP,
   SUBJECTS_LIST,
   findSubjectName,
+  SEMESTER_SUBJECTS_MAP,
+  getSubjectsBySemester,
 } from "@/lib/Constants/PastPaperSubjects";
 
-export { SUBJECT_CODE_MAP, SUBJECTS_LIST, findSubjectName };
+export {
+  SUBJECT_CODE_MAP,
+  SUBJECTS_LIST,
+  findSubjectName,
+  SEMESTER_SUBJECTS_MAP,
+  getSubjectsBySemester,
+};
 
 export const mapPastPaperFromBackend = (paper) => {
   const rawCode = paper.subject_name;

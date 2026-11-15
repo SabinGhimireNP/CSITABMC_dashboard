@@ -1,9 +1,13 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useMemo } from "react";
 import { pastPaperSchema, SEMESTER_LABELS } from "@/lib/Schema/pastPaperSchema";
 import { X, Link } from "lucide-react";
-import { SUBJECTS_LIST } from "@/hooks/usePastPapers";
+import {
+  SUBJECTS_LIST,
+  getSubjectsBySemester,
+  findSubjectName,
+} from "@/hooks/usePastPapers";
 import { MODAL_OVERLAY_CLASS, modalPanelClass } from "@/components/common/ModalShell";
 import { Button } from "@/components/ui/button";
 
@@ -37,10 +41,29 @@ function PastPaperFormModalContent({
     return () => { document.body.style.overflow = "unset"; };
   }, [isOpen]);
 
+  const availableSubjects = useMemo(() => {
+    return getSubjectsBySemester(formData.semester);
+  }, [formData.semester]);
+
   const handleInputChange = (e) => {
     const { name, value, type, checked } = e.target;
     setFormData((prev) => ({ ...prev, [name]: type === "checkbox" ? checked : value }));
     if (errors[name]) setErrors((prev) => ({ ...prev, [name]: undefined }));
+  };
+
+  const handleSemesterChange = (e) => {
+    const newSemester = e.target.value;
+    setFormData((prev) => {
+      const semSubjects = getSubjectsBySemester(newSemester);
+      const isCurrentValid = semSubjects.some((s) => s.id === prev.subject_code);
+      return {
+        ...prev,
+        semester: newSemester,
+        subject_code: isCurrentValid ? prev.subject_code : "",
+      };
+    });
+    if (errors.semester) setErrors((prev) => ({ ...prev, semester: undefined }));
+    if (errors.subject_code) setErrors((prev) => ({ ...prev, subject_code: undefined }));
   };
 
   const handleSubmit = async (e) => {
@@ -92,49 +115,56 @@ function PastPaperFormModalContent({
         </div>
 
         <div className="p-4 sm:p-6 overflow-y-auto min-h-0 space-y-5 flex-1 text-foreground">
-          {/* Subject Select */}
+          {/* Semester (First) */}
           <div className="space-y-1.5">
-            <label className="font-semibold text-foreground text-xs">Subject *</label>
+            <label className="font-semibold text-foreground text-xs">Semester *</label>
+            <select
+              name="semester"
+              value={formData.semester}
+              onChange={handleSemesterChange}
+              className={`w-full h-9 px-2.5 border rounded-lg bg-background text-foreground text-xs focus:outline-none focus:ring-1 transition-all cursor-pointer ${
+                errors.semester ? "border-destructive focus:ring-destructive" : "border-input focus:ring-primary"
+              }`}
+            >
+              <option value="">Select semester</option>
+              {SEMESTER_LABELS.map((s) => (
+                <option key={s.number} value={s.number}>{s.label}</option>
+              ))}
+            </select>
+            {errors.semester && <p className="text-destructive text-[11px] font-medium">{errors.semester}</p>}
+          </div>
+
+          {/* Subject Select (Filtered by selected semester) */}
+          <div className="space-y-1.5">
+            <label className="font-semibold text-foreground text-xs">
+              Subject * {formData.semester ? `(${SEMESTER_LABELS.find((s) => s.number === Number(formData.semester))?.label || `Semester ${formData.semester}`})` : ""}
+            </label>
             <select
               name="subject_code"
               value={formData.subject_code}
               onChange={handleInputChange}
-              className={`w-full h-9 px-2.5 border rounded-lg bg-background text-foreground text-xs focus:outline-none focus:ring-1 transition-all cursor-pointer ${
+              disabled={!formData.semester}
+              className={`w-full h-9 px-2.5 border rounded-lg bg-background text-foreground text-xs focus:outline-none focus:ring-1 transition-all ${
+                !formData.semester ? "opacity-60 cursor-not-allowed bg-muted/50" : "cursor-pointer"
+              } ${
                 errors.subject_code ? "border-destructive focus:ring-destructive" : "border-input focus:ring-primary"
               }`}
             >
-              <option value="">Select subject</option>
-              {formData.subject_code && !SUBJECTS_LIST.some((s) => s.id === formData.subject_code) && (
+              <option value="">
+                {formData.semester ? "Select subject" : "Select a semester first"}
+              </option>
+              {formData.subject_code && !availableSubjects.some((s) => s.id === formData.subject_code) && (
                 <option value={formData.subject_code}>
-                  {formData.subject_code} (Custom / Unmapped)
+                  {findSubjectName(formData.subject_code)} ({formData.subject_code})
                 </option>
               )}
-              {SUBJECTS_LIST.map((subject) => (
+              {availableSubjects.map((subject) => (
                 <option key={subject.id} value={subject.id}>
                   {subject.label}
                 </option>
               ))}
             </select>
             {errors.subject_code && <p className="text-destructive text-[11px] font-medium">{errors.subject_code}</p>}
-          </div>
-
-          {/* Semester */}
-          <div className="space-y-1.5">
-            <label className="font-semibold text-foreground text-xs">Semester *</label>
-            <select
-              name="semester"
-              value={formData.semester}
-              onChange={handleInputChange}
-              className={`w-full h-9 px-2.5 border rounded-lg bg-background text-foreground text-xs focus:outline-none focus:ring-1 transition-all cursor-pointer ${
-                errors.semester ? "border-destructive focus:ring-destructive" : "border-input focus:ring-primary"
-              }`}
-            >
-              <option value="">Select</option>
-              {SEMESTER_LABELS.map((s) => (
-                <option key={s.number} value={s.number}>{s.label}</option>
-              ))}
-            </select>
-            {errors.semester && <p className="text-destructive text-[11px] font-medium">{errors.semester}</p>}
           </div>
 
           {/* Exam Year & Type */}
