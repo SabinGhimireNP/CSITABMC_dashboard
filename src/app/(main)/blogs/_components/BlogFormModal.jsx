@@ -140,9 +140,11 @@ function BlogFormContent({ initialData, onClose, onSaved }) {
 
   const isDirty = JSON.stringify(form) !== JSON.stringify(initialForm);
 
-  // The backend owns the slug: it is generated from the title and regenerated when the title changes.
+  // The backend owns the slug: generated on create or draft title change; stays stable for published articles.
   const titleChanged = isEditing && form.title.trim() !== initialData.title;
-  const slugPreview = isEditing && !titleChanged ? initialData.slug : slugifyText(form.title);
+  const slugPreview = isEditing
+    ? (wasPublished ? initialData.slug : (titleChanged ? slugifyText(form.title) : initialData.slug))
+    : slugifyText(form.title);
 
   const setField = (field, value) => {
     setForm((prev) => ({ ...prev, [field]: value }));
@@ -402,7 +404,7 @@ function BlogFormContent({ initialData, onClose, onSaved }) {
               {isEditing && titleChanged ? (
                 <p className="text-[11px] text-amber-600">
                   {wasPublished
-                    ? "Changing the title will change this published article's URL when you save."
+                    ? "This published article's URL slug will remain stable to prevent breaking indexed links."
                     : "The slug will be regenerated from the new title when you save."}
                 </p>
               ) : (
