@@ -5,6 +5,7 @@ import { X, Upload } from "lucide-react";
 import { tenureFormSchema } from "@/lib/Schema/memberSchema";
 import { MODAL_OVERLAY_CLASS, modalPanelClass } from "@/components/common/ModalShell";
 import { Button } from "@/components/ui/button";
+import { getMediaUrl } from "@/lib/media";
 
 function TenureFormModalContent({ initialData, onSubmitSuccess, onCancel }) {
   const [formData, setFormData] = useState({
@@ -16,7 +17,7 @@ function TenureFormModalContent({ initialData, onSubmitSuccess, onCancel }) {
   const [errors, setErrors] = useState({});
   const [submitting, setSubmitting] = useState(false);
   const [fileMeta, setFileMeta] = useState({
-    preview: initialData?.signature || null,
+    preview: getMediaUrl(initialData?.signature) || null,
     name: initialData?.signature ? "Signature Image" : "",
   });
 

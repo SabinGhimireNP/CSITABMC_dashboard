@@ -217,7 +217,7 @@ function MemberFormModalContent({
               <div className="space-y-6 sm:space-y-7">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-7">
                   <div className="space-y-2">
-                    <label className="font-semibold text-slate-700 block text-xs">
+                    <label className="font-semibold text-slate-700 dark:text-slate-200 block text-xs">
                       Full Name <span className="text-rose-500">*</span>
                     </label>
                     <input
@@ -234,7 +234,7 @@ function MemberFormModalContent({
                   </div>
 
                   <div className="space-y-2">
-                    <label className="font-semibold text-slate-700 block text-xs">
+                    <label className="font-semibold text-slate-700 dark:text-slate-200 block text-xs">
                       Email Address <span className="text-rose-500">*</span>
                     </label>
                     <input
@@ -278,7 +278,7 @@ function MemberFormModalContent({
               description="Brief overview of background, interests, or achievements."
             >
               <div className="space-y-2">
-                <label className="font-semibold text-slate-700 block text-xs">Description / Bio</label>
+                <label className="font-semibold text-slate-700 dark:text-slate-200 block text-xs">Description / Bio</label>
                 <MarkdownEditor
                   id="member-description-editor"
                   name="description"

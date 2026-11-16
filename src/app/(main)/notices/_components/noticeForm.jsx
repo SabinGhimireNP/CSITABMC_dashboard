@@ -140,7 +140,7 @@ function NoticeFormModalContent({
           >
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-7">
               <div className="md:col-span-2 space-y-2">
-                <label className="font-semibold text-slate-700 block text-xs">
+                <label className="font-semibold text-slate-700 dark:text-slate-200 block text-xs">
                   Notice Title <span className="text-rose-500">*</span>
                 </label>
                 <input
@@ -159,7 +159,7 @@ function NoticeFormModalContent({
               </div>
 
               <div className="space-y-2">
-                <label className="font-semibold text-slate-700 block text-xs">
+                <label className="font-semibold text-slate-700 dark:text-slate-200 block text-xs">
                   Category <span className="text-rose-500">*</span>
                 </label>
                 <select
@@ -188,7 +188,7 @@ function NoticeFormModalContent({
             description="Detailed message, announcements, or instructions formatted with Markdown."
           >
             <div className="space-y-2">
-              <label className="font-semibold text-slate-700 block text-xs">
+              <label className="font-semibold text-slate-700 dark:text-slate-200 block text-xs">
                 Detailed Body Description <span className="text-rose-500">*</span>
               </label>
               <MarkdownEditor

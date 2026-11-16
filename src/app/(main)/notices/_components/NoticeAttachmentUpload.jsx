@@ -12,14 +12,14 @@ export function NoticeAttachmentUpload({
 }) {
   return (
     <div className="space-y-1.5 w-full">
-      <label className="font-semibold text-slate-700">
+      <label className="font-semibold text-slate-700 dark:text-slate-200 text-xs">
         Notice Attachment (Image or PDF)
       </label>
       {!fileMeta?.preview && !fileMeta?.isPdf ? (
-        <label className="border-2 border-dashed border-slate-200 hover:border-slate-300 rounded-xl p-5 flex flex-col items-center justify-center gap-2 cursor-pointer bg-slate-50/40 hover:bg-slate-50 transition-all w-full group">
+        <label className="border-2 border-dashed border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-500 rounded-xl p-5 flex flex-col items-center justify-center gap-2 cursor-pointer bg-slate-50/40 dark:bg-slate-800/20 hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-all w-full group">
           <UploadCloud className="h-5 w-5 text-slate-400 group-hover:text-indigo-600 transition-colors" />
           <div className="text-center">
-            <p className="font-semibold text-slate-700">
+            <p className="font-semibold text-slate-700 dark:text-slate-200 text-xs">
               Click to upload notice attachment
             </p>
             <p className="text-[10px] text-slate-400 font-normal mt-0.5">

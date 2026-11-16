@@ -6,7 +6,7 @@ import React from "react";
 export function MentorSocialInputs({ value = "", onChange, error }) {
   return (
     <div className="space-y-1.5 w-full">
-      <label className="font-semibold text-slate-700">
+      <label className="font-semibold text-slate-700 dark:text-slate-200">
         Social / Profile Link *
       </label>
       <input

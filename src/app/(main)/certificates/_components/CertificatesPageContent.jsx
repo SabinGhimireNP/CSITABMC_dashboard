@@ -295,7 +295,7 @@ export function CertificatesPageContent({ initialModalMode = null }) {
                 size="sm"
                 variant="ghost"
                 onClick={() => setSelectedIds([])}
-                className="h-8 text-slate-500 hover:text-slate-700 text-xs"
+                className="h-8 text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 text-xs"
               >
                 Cancel
               </Button>

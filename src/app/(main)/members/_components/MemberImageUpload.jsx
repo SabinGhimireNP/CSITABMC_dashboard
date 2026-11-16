@@ -7,14 +7,14 @@ import { Plus, X } from "lucide-react";
 export function MemberImageUpload({ preview, onFileChange, onRemoveImage, error }) {
   return (
     <div className="space-y-1.5">
-      <label className="font-semibold text-slate-700">Profile Image</label>
+      <label className="font-semibold text-slate-700 dark:text-slate-200 text-xs">Profile Image</label>
       {!preview ? (
         <label
           className={`border-2 border-dashed ${
             error
               ? "border-rose-300 bg-rose-50/10"
-              : "border-slate-200 bg-slate-50/40"
-          } hover:border-indigo-300 rounded-xl h-28 flex flex-col items-center justify-center gap-2 cursor-pointer hover:bg-slate-50 transition-all group`}
+              : "border-slate-200 dark:border-slate-700 bg-slate-50/40 dark:bg-slate-800/20"
+          } hover:border-indigo-300 dark:hover:border-indigo-500 rounded-xl h-28 flex flex-col items-center justify-center gap-2 cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-all group`}
         >
           <div className="h-7 w-7 rounded-full bg-indigo-50 border border-indigo-200 flex items-center justify-center group-hover:bg-indigo-100 transition-colors">
             <Plus className="h-3.5 w-3.5 text-indigo-600" />

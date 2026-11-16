@@ -93,7 +93,7 @@ function EventFormModalContent({
           >
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-7">
               <div className="md:col-span-2 space-y-2">
-                <label className="font-semibold text-slate-700 block text-xs">
+                <label className="font-semibold text-slate-700 dark:text-slate-200 block text-xs">
                   Event Title <span className="text-rose-500">*</span>
                 </label>
                 <input
@@ -112,7 +112,7 @@ function EventFormModalContent({
               </div>
 
               <div className="space-y-2">
-                <label className="font-semibold text-slate-700 block text-xs">
+                <label className="font-semibold text-slate-700 dark:text-slate-200 block text-xs">
                   Category <span className="text-rose-500">*</span>
                 </label>
                 <select
@@ -136,7 +136,7 @@ function EventFormModalContent({
               </div>
 
               <div className="space-y-2">
-                <label className="font-semibold text-slate-700 block text-xs">
+                <label className="font-semibold text-slate-700 dark:text-slate-200 block text-xs">
                   Associated Tenure
                 </label>
                 <select
@@ -155,7 +155,7 @@ function EventFormModalContent({
               </div>
 
               <div className="md:col-span-2 space-y-2">
-                <label className="font-semibold text-slate-700 block text-xs">
+                <label className="font-semibold text-slate-700 dark:text-slate-200 block text-xs">
                   Organizer <span className="text-rose-500">*</span>
                 </label>
                 <input
@@ -183,7 +183,7 @@ function EventFormModalContent({
             <div className="space-y-6 sm:space-y-7">
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
                 <div className="space-y-2">
-                  <label className="font-semibold text-slate-700 block text-xs">
+                  <label className="font-semibold text-slate-700 dark:text-slate-200 block text-xs">
                     Start Date <span className="text-rose-500">*</span>
                   </label>
                   <input
@@ -201,7 +201,7 @@ function EventFormModalContent({
                 </div>
 
                 <div className="space-y-2">
-                  <label className="font-semibold text-slate-700 block text-xs">
+                  <label className="font-semibold text-slate-700 dark:text-slate-200 block text-xs">
                     End Date <span className="text-rose-500">*</span>
                   </label>
                   <input
@@ -219,7 +219,7 @@ function EventFormModalContent({
                 </div>
 
                 <div className="space-y-2">
-                  <label className="font-semibold text-slate-700 block text-xs">
+                  <label className="font-semibold text-slate-700 dark:text-slate-200 block text-xs">
                     Start Time <span className="text-rose-500">*</span>
                   </label>
                   <input
@@ -237,7 +237,7 @@ function EventFormModalContent({
                 </div>
 
                 <div className="space-y-2">
-                  <label className="font-semibold text-slate-700 block text-xs">
+                  <label className="font-semibold text-slate-700 dark:text-slate-200 block text-xs">
                     End Time <span className="text-rose-500">*</span>
                   </label>
                   <input
@@ -256,7 +256,7 @@ function EventFormModalContent({
               </div>
 
               <div className="space-y-2">
-                <label className="font-semibold text-slate-700 block text-xs">
+                <label className="font-semibold text-slate-700 dark:text-slate-200 block text-xs">
                   Location / Venue <span className="text-rose-500">*</span>
                 </label>
                 <input
@@ -284,7 +284,7 @@ function EventFormModalContent({
             <div className="space-y-6 sm:space-y-7">
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
                 <div className="space-y-2">
-                  <label className="font-semibold text-slate-700 block text-xs">
+                  <label className="font-semibold text-slate-700 dark:text-slate-200 block text-xs">
                     Available Seats <span className="text-rose-500">*</span>
                   </label>
                   <input
@@ -304,7 +304,7 @@ function EventFormModalContent({
                 </div>
 
                 <div className="space-y-2">
-                  <label className="font-semibold text-slate-700 block text-xs">
+                  <label className="font-semibold text-slate-700 dark:text-slate-200 block text-xs">
                     Registration Fee (BMC)
                   </label>
                   <input
@@ -324,7 +324,7 @@ function EventFormModalContent({
                 </div>
 
                 <div className="space-y-2">
-                  <label className="font-semibold text-slate-700 block text-xs">
+                  <label className="font-semibold text-slate-700 dark:text-slate-200 block text-xs">
                     Registration Fee (General)
                   </label>
                   <input
@@ -345,7 +345,7 @@ function EventFormModalContent({
               </div>
 
               <div className="space-y-2">
-                <label className="font-semibold text-slate-700 block text-xs">
+                <label className="font-semibold text-slate-700 dark:text-slate-200 block text-xs">
                   Registration Form URL
                 </label>
                 <input
@@ -428,7 +428,7 @@ function EventFormModalContent({
             description="Comprehensive event details, prerequisites, and timeline formatted with Markdown."
           >
             <div className="space-y-2">
-              <label className="font-semibold text-slate-700 block text-xs">
+              <label className="font-semibold text-slate-700 dark:text-slate-200 block text-xs">
                 Description <span className="text-rose-500">*</span>
               </label>
               <MarkdownEditor

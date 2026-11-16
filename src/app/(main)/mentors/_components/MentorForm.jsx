@@ -192,7 +192,7 @@ function MentorFormModalContent({
             <div className="space-y-6 sm:space-y-7">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-7">
                 <div className="space-y-2">
-                  <label className="font-semibold text-slate-700 block text-xs">
+                  <label className="font-semibold text-slate-700 dark:text-slate-200 block text-xs">
                     Full Name <span className="text-rose-500">*</span>
                   </label>
                   <input
@@ -211,7 +211,7 @@ function MentorFormModalContent({
                 </div>
 
                 <div className="space-y-2">
-                  <label className="font-semibold text-slate-700 block text-xs">
+                  <label className="font-semibold text-slate-700 dark:text-slate-200 block text-xs">
                     Role <span className="text-rose-500">*</span>
                   </label>
                   <select
@@ -267,7 +267,7 @@ function MentorFormModalContent({
               <label className="border-2 border-dashed border-slate-200 hover:border-indigo-300 rounded-xl p-6 flex flex-col items-center justify-center gap-2.5 cursor-pointer bg-slate-50/40 hover:bg-slate-50 transition-all w-full group">
                 <UploadCloud className="h-6 w-6 text-slate-400 group-hover:text-indigo-600 transition-colors" />
                 <div className="text-center">
-                  <p className="font-semibold text-slate-700 text-xs">
+                  <p className="font-semibold text-slate-700 dark:text-slate-200 text-xs">
                     Click to upload profile photo
                   </p>
                   <p className="text-[10px] text-slate-400 font-normal mt-0.5">

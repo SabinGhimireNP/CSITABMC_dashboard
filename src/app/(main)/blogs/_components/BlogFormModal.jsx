@@ -346,7 +346,7 @@ function BlogFormContent({ initialData, onClose, onSaved }) {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-7">
             <div className="lg:col-span-2 space-y-2">
               <div className="flex items-center justify-between">
-                <label htmlFor="blog-title" className="font-semibold text-slate-700 block text-xs">
+                <label htmlFor="blog-title" className="font-semibold text-slate-700 dark:text-slate-200 block text-xs">
                   Title <span className="text-rose-500">*</span>
                 </label>
                 <CharCount value={form.title} limit={BLOG_LIMITS.title} />
@@ -364,7 +364,7 @@ function BlogFormContent({ initialData, onClose, onSaved }) {
 
             <div className="space-y-2">
               <div className="flex items-center justify-between gap-3">
-                <span className="font-semibold text-slate-700 block text-xs">
+                <span className="font-semibold text-slate-700 dark:text-slate-200 block text-xs">
                   Author <span className="text-slate-400 font-normal">(required to publish)</span>
                 </span>
                 <span className="text-[10px] text-slate-400">Members from any tenure</span>
@@ -387,7 +387,7 @@ function BlogFormContent({ initialData, onClose, onSaved }) {
 
             <div className="space-y-2">
               <div className="flex items-center justify-between gap-3">
-                <span id="blog-slug-label" className="font-semibold text-slate-700 block text-xs">
+                <span id="blog-slug-label" className="font-semibold text-slate-700 dark:text-slate-200 block text-xs">
                   URL Slug
                 </span>
                 <span className="inline-flex items-center gap-1 text-[10px] text-slate-400">
@@ -418,7 +418,7 @@ function BlogFormContent({ initialData, onClose, onSaved }) {
 
             <div className="lg:col-span-2 space-y-2">
               <div className="flex items-center justify-between">
-                <label htmlFor="blog-excerpt" className="font-semibold text-slate-700 block text-xs">
+                <label htmlFor="blog-excerpt" className="font-semibold text-slate-700 dark:text-slate-200 block text-xs">
                   Excerpt
                 </label>
                 <CharCount value={form.excerpt} limit={BLOG_LIMITS.excerpt} />
@@ -478,7 +478,7 @@ function BlogFormContent({ initialData, onClose, onSaved }) {
           description="Write the full article in Markdown. Use the toolbar for headings, lists, quotes, links, and images. Place the cursor on an image and click Image to edit it."
         >
           <div className="space-y-2">
-            <label htmlFor="blog-content-editor" className="font-semibold text-slate-700 block text-xs">
+            <label htmlFor="blog-content-editor" className="font-semibold text-slate-700 dark:text-slate-200 block text-xs">
               Article Body <span className="text-rose-500">*</span>
             </label>
             <MarkdownEditor

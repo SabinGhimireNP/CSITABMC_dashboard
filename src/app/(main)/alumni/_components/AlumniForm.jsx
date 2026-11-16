@@ -109,7 +109,7 @@ function AlumniFormModalContent({
           {/* Row 1: Member + Graduation Year */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             <div className="space-y-1.5">
-              <label className="font-semibold text-slate-700">Member *</label>
+              <label className="font-semibold text-slate-700 dark:text-slate-200 text-xs">Member *</label>
               <select
                 name="memberId"
                 value={formData.memberId}
@@ -132,7 +132,7 @@ function AlumniFormModalContent({
             </div>
 
             <div className="space-y-1.5">
-              <label className="font-semibold text-slate-700">Graduation Year</label>
+              <label className="font-semibold text-slate-700 dark:text-slate-200 text-xs">Graduation Year</label>
               <input
                 name="graduationYear"
                 type="number"
